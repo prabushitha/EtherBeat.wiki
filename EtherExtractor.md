@@ -3,7 +3,7 @@
 A tool which connects to the leveldb ethereum blockchain (currently supports Geth synced chain) and extract block related information. This doesn't need any RPC or IPC endpoints to be active, it directly acccess leveldb to get information. EtherExtractor is an independent tool, which can be extended to applications which needs to access blockchain.
 
 
-## Quick Guide
+## Installation
 #### Dependencies
 Install the below dependencies in your environment.
  - leveldb
@@ -12,7 +12,7 @@ Install the below dependencies in your environment.
  - gtest
 
 #### Running the project
-- Compile as a <b>Library</b> or use as a <b>Standalone Application</b>
+- Compile as a <b>[Library](https://github.com/prabushitha/EtherBeat/wiki/EtherExtractor#1-as-a-library)</b> or use as a <b>[Standalone Application](https://github.com/prabushitha/EtherBeat/wiki/EtherExtractor#2-standalone)</b>
 
 
 ## How to use EtherExtractor?
@@ -83,8 +83,6 @@ for (Transaction transaction : block1.transactions) {
 
 ```
 Check `EtherExtractor/include/block.h` for available methods of block, block header, transaction & transaction receipt.
-
-## Developer Guide
 
 ## Running tests
 ```sh
