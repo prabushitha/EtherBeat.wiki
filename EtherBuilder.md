@@ -1,88 +1,87 @@
-# EtherExtractor
+# Etherbeat Builder
 
-A tool which connects to the leveldb ethereum blockchain (currently supports Geth synced chain) and extract block related information. This doesn't need any RPC or IPC endpoints to be active, it directly acccess leveldb to get information. EtherExtractor is an independent tool, which can be extended to applications which needs to access blockchain.
+Tool to store ethereum blockchain in order to support analysis. SQLite database and Rocksdb has been used. 
 
+## Dependencies
+- SQLite3
+- Rocksdb
+- pthread
+- ethereum_extractor (tools/EtherExtractor)
+
+
+*Note - All the dependencies for EtherExtractor should be available
 
 ## Quick Guide
-#### Dependencies
-Install the below dependencies in your environment.
- - leveldb
- - cryptopp
- - secp256k1
- - gtest
 
-#### Running the project
-- Compile as a <b>Library</b> or use as a <b>Standalone Application</b>
+### EtherExtractor Setup
 
+1. Goto `../tool/EtherExtractor`
+2. Compile EtherExtractor as a library.
 
-## How to use EtherExtractor?
+### SQLite Setup
 
-There are 2 ways of using EtherExtractor.
-#### 1. As a Library
-You can use this as a library.
+1. Install SQLite3 in your environment
 
-##### Compiling as a library
+2. Create directory for sqlite database
+   - `mkdir /tmp/dbsqlite`
+
+### Rocksdb Setup
+
+1. Download the latest rocksdb source code from github
+   - `git clone https://github.com/facebook/rocksdb.git`
+
+2. Go into rocksdb folder
+   - `cd rocksdb`
+
+3. build
+   - `CXXFLAGS="-Wno-error" DEBUG_LEVEL=0 make shared_lib install-shared`
+
+4. set to `LD_LIBRARY_PATH` (usually rocksdb installed in /usr/lib but some environments like arch it's installed in /usr/local/lib)
+   - `export LD_LIBRARY_PATH=/usr/lib`
+
+5. create a directory for rocksdb database
+   - `mkdir /tmp/dbrocks`
+
+### Build EtherBuilder
+
+Use below commands to build
 ```sh
-#!/usr/bin/env bash
-
-rm -rf build
-mkdir build
-cd build
-cmake .. -DIS_LIBRARY=TRUE
-make
-```
-After compile using above commands, you'll find the library .so file in `EtherExtractor/build/libethereum_extractor.so`
-
-
-(Check EtherBuilder which uses EtherExtractor as a library for a sample implementation)
-
-#### 2. Standalone
-You can directly use the source files and write your own application. (See `src/main.cpp`). See `CMakeLists.txt` if you want to change the make instructions.
-
-##### Compiling and running
-
-```sh
-#!/usr/bin/env bash
-
 export LD_LIBRARY_PATH=/usr/local/lib
 
-# Compiling
-
 rm -rf build
 mkdir build
 cd build
+
 cmake ..
 make
-
-# Running
-./ethereum_extractor
 ```
 
-##### Example usage :
-```cpp
-#include "extractor.h"
-...
-// initialize ether extractor
-EtherExtractor extractor("/home/user/.ethereum/geth/chaindata");
+### Running EtherBuilder
 
-// get a block by number
-Block block1 = extractor.getBlock(189154);
+Goto the build directory and execute EtherBuilder. Execution command format,
 
-// get a block by hash
-Block block2 = extractor.getBlock("0xe01eb24a18d0c117409a7b8946ed16b4c485ed79746644b89250384ed9bf2fda");
-
-// get a transaction receipt by hash
-TransactionReceipt tr = extractor.getTransactionReceipt("0xfddd30b69b0c4f918785e83c8b8ddd21fe3e2019a142fc382b88fa5de6c88fa2");
-
-// loop over transactions
-for (Transaction transaction : block1.transactions) {
-	// get the value transferred
-	double value = transaction.getValue();
-}
+`./EtherBuilder numblocks /pathto/chaindata /pathto/dbsqlite /pathto/dbrocks`
 
 
-```
-Check `EtherExtractor/include/block.h` for available methods of block, block header, transaction & transaction receipt.
+For an example, Let's parse 100000 blocks. you can change the value. Also give the correct path to the blockchain containing chaindata directory.
+
+`./EtherBuilder 1000 /home/user/.ethereum/geth/chaindata /tmp/dbsqlite /tmp/dbrocks`
+
+
+## Docker Guide
+
+1. docker build
+   - `docker build -t ether_builder .`
+2. docker run (note that `/home/user/.ethereum` is the host directory containing synced blockchain)
+   - `docker run -v /home/user/.ethereum:/mnt -it ether_builder /bin/bash`
+3. compile other dependencies
+   - `cd /usr/src`
+   - `./docker_setup.sh`
+4. export library path
+   - `export LD_LIBRARY_PATH=/usr/local/lib`
+5. run (Let's parse 100000 blocks. you can change the value)
+   - `cd /usr/src/EtherBeat/tools/EtherBuilder/build`
+   - `./EtherBuilder 100000 /mnt/rinkeby/geth/chaindata /mnt/dbsqlite /mnt/dbrocks`
 
 ## Developer Guide
 
@@ -104,15 +103,14 @@ make
 #### Coding standards
 Follow [Google's C++ style guide](http://google.github.io/styleguide/cppguide.html). To enforce standards, you can use [cpplint](https://github.com/cpplint/cpplint)
 
-<hr/>
 
-#### Useful Links to understand the development
- - [Ethereum Blockchain](https://www.hashhack.it/posts/source-r-ethereum)
- - [Geth database (leveldb) access Go-lang](https://github.com/ethereum/go-ethereum/blob/be1c56e244abc2532b4caad05f7f655012114cb3/core/database_util.go)
- - [Signing a transaction](https://github.com/ethereum/go-ethereum/blob/master/core/types/transaction_signing.go#L72)
- - Recover public key from signature
-   - [libdevcrypto](https://github.com/ethereum/cpp-ethereum/blob/develop/libdevcrypto/Common.cpp)
-   - [crypto/signature](https://github.com/ethereum/go-ethereum/blob/master/crypto/signature_nocgo.go)
-   - [crypto/secp256k1](https://github.com/ethereum/go-ethereum/blob/master/crypto/secp256k1/secp256.go)
-   - [ethereumjs/ethereumjs-tx](https://github.com/ethereumjs/ethereumjs-tx/blob/master/index.js)
-   - [determine-the-from-address](https://ethereum.stackexchange.com/questions/36051/given-only-a-raw-transaction-how-can-i-determine-the-from-address-that-signed-i)
+
+## Functionality list
+
+1. Store Blocks, Transactions, Transaction Receipts in 3 sqlite tables
+2. Store Transaction id's related to a block in sqlite table
+3. Store Accounts in Sqlite
+4. Block hash to block id (same as number) mapping in rocksdb
+5. Transaction hash to transaction id mapping in rocksdb
+6. Store Account to Accountid mapping in rocksdb
+7. Store Transaction From-To addresses like a graph in sqlite or rocksdb
