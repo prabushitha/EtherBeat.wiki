@@ -1,5 +1,5 @@
 1. [Home]()
 2. [Tools]()
-   - [EtherExtractor]()
+   - [EtherExtractor](https://github.com/prabushitha/EtherBeat/wiki/EtherExtractor)
      - [concepts](https://github.com/prabushitha/EtherBeat/wiki/EtherExtractor-Concepts)
    - [EtherBuilder](https://github.com/prabushitha/EtherBeat/wiki/EtherBuilder)
