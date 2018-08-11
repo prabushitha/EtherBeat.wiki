@@ -2,4 +2,4 @@
 2. [Tools]()
    - [EtherExtractor]()
      - [concepts](https://github.com/prabushitha/EtherBeat/wiki/EtherExtractor-Concepts)
-   - [EtherBuilder]()
+   - [EtherBuilder](https://github.com/prabushitha/EtherBeat/wiki/EtherBuilder)
