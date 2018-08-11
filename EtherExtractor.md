@@ -86,7 +86,7 @@ Check `EtherExtractor/include/block.h` for available methods of block, block hea
 
 ## Developer Guide
 
-#### Running tests
+## Running tests
 ```sh
 #!/usr/bin/env bash
 export LD_LIBRARY_PATH=/usr/local/lib
@@ -97,12 +97,12 @@ cd build
 cmake ..
 make
 
-# Running tests
+# Run tests
 ./test_extractor
 ```
 
-#### Coding standards
-Follow [Google's C++ style guide](http://google.github.io/styleguide/cppguide.html). To enforce standards, you can use [cpplint](https://github.com/cpplint/cpplint)
+## Coding standards
+Follow [Google's C++ style guide](http://google.github.io/styleguide/cppguide.html). To enforce standards, use [cpplint](https://github.com/cpplint/cpplint)
 
 <hr/>
 
