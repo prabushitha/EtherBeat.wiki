@@ -87,22 +87,6 @@ For an example, Let's parse 100000 blocks. you can change the value. Also give t
    - `cd /usr/src/EtherBeat/tools/EtherBuilder/build`
    - `./EtherBuilder 100000 /mnt/rinkeby/geth/chaindata /mnt/dbsqlite /mnt/dbrocks`
 
-
-## Running tests
-```sh
-#!/usr/bin/env bash
-export LD_LIBRARY_PATH=/usr/local/lib
-# Compiling
-rm -rf build
-mkdir build
-cd build
-cmake ..
-make
-
-# Run tests
-./test_extractor
-```
-
 ## Coding standards
 Follow [Google's C++ style guide](http://google.github.io/styleguide/cppguide.html). Use [cpplint](https://github.com/cpplint/cpplint) to enforce the standards.
 
