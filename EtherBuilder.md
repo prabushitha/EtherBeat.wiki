@@ -2,30 +2,33 @@
 
 Tool to store ethereum blockchain in order to support analysis. SQLite database and Rocksdb has been used. 
 
-## Dependencies
+## Installation Guide
+
+Either you can build and install the project or use the docker image. 
+
+### Build and Install
+
+#### 1.0 Install dependencies
 - SQLite3
 - Rocksdb
 - pthread
 - ethereum_extractor (tools/EtherExtractor)
 
-
 *Note - All the dependencies for EtherExtractor should be available
 
-## Quick Guide
-
-### EtherExtractor Setup
+#### 2.0 Compile and build EtherExtractor as a library
 
 1. Goto `../tool/EtherExtractor`
 2. Compile EtherExtractor as a library.
 
-### SQLite Setup
+#### 3.0 Install SQLite3
 
 1. Install SQLite3 in your environment
 
 2. Create directory for sqlite database
    - `mkdir /tmp/dbsqlite`
 
-### Rocksdb Setup
+#### 4.0 Install Rocksdb
 
 1. Download the latest rocksdb source code from github
    - `git clone https://github.com/facebook/rocksdb.git`
@@ -42,7 +45,7 @@ Tool to store ethereum blockchain in order to support analysis. SQLite database 
 5. create a directory for rocksdb database
    - `mkdir /tmp/dbrocks`
 
-### Build EtherBuilder
+#### 5.0 Build and install EtherBuilder
 
 Use below commands to build
 ```sh
@@ -56,7 +59,7 @@ cmake ..
 make
 ```
 
-### Running EtherBuilder
+#### 6.0 Running EtherBuilder
 
 Goto the build directory and execute EtherBuilder. Execution command format,
 
@@ -68,7 +71,8 @@ For an example, Let's parse 100000 blocks. you can change the value. Also give t
 `./EtherBuilder 1000 /home/user/.ethereum/geth/chaindata /tmp/dbsqlite /tmp/dbrocks`
 
 
-## Docker Guide
+
+### Using Docker to build
 
 1. docker build
    - `docker build -t ether_builder .`
@@ -83,9 +87,8 @@ For an example, Let's parse 100000 blocks. you can change the value. Also give t
    - `cd /usr/src/EtherBeat/tools/EtherBuilder/build`
    - `./EtherBuilder 100000 /mnt/rinkeby/geth/chaindata /mnt/dbsqlite /mnt/dbrocks`
 
-## Developer Guide
 
-#### Running tests
+## Running tests
 ```sh
 #!/usr/bin/env bash
 export LD_LIBRARY_PATH=/usr/local/lib
@@ -96,14 +99,12 @@ cd build
 cmake ..
 make
 
-# Running tests
+# Run tests
 ./test_extractor
 ```
 
-#### Coding standards
-Follow [Google's C++ style guide](http://google.github.io/styleguide/cppguide.html). To enforce standards, you can use [cpplint](https://github.com/cpplint/cpplint)
-
-
+## Coding standards
+Follow [Google's C++ style guide](http://google.github.io/styleguide/cppguide.html). Use [cpplint](https://github.com/cpplint/cpplint) to enforce the standards.
 
 ## Functionality list
 
