@@ -3,3 +3,7 @@
    - [EtherExtractor](https://github.com/prabushitha/EtherBeat/wiki/EtherExtractor)
      - [concepts](https://github.com/prabushitha/EtherBeat/wiki/EtherExtractor-Concepts)
    - [EtherBuilder](https://github.com/prabushitha/EtherBeat/wiki/EtherBuilder)
+     - [Installation](https://github.com/prabushitha/EtherBeat/wiki/EtherBuilder#installation-guide)
+     - [Tests](https://github.com/prabushitha/EtherBeat/wiki/EtherBuilder#running-tests)
+     - [Coding Standars](https://github.com/prabushitha/EtherBeat/wiki/EtherBuilder#coding-standards)
+     - [Functionality List](https://github.com/prabushitha/EtherBeat/wiki/EtherBuilder#functionality-list)
