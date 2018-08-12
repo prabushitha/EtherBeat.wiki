@@ -1,5 +1,7 @@
 Welcome to the EtherBeat wiki!
-Content
+
+## Content
+
 1. [Home]()
 2. [Tools]()
    - [EtherExtractor](https://github.com/prabushitha/EtherBeat/wiki/EtherExtractor)
